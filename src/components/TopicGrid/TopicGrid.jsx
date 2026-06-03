@@ -9,6 +9,7 @@ function TopicGrid({ topics }) {
         {topics.map((topic) => (
           <Card
             key={topic.id}
+            slug={topic.slug}
             badge={topic.badge}
             heading={topic.heading}
             description={topic.description}

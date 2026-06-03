@@ -9,6 +9,8 @@
   flex-direction: column;
   gap: 12px;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 .card:hover {
