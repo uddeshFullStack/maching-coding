@@ -1,62 +1,56 @@
-import { useState, useEffect, useRef } from "react";
 import styles from "./ProgressBar.module.css";
-
-const DURATION = 5000;
-const TICK = 50;
-
-function ProgressBar() {
+import { useState, useEffect } from "react";
+const ProgressBar = () => {
   const [progress, setProgress] = useState(0);
-  const [running, setRunning] = useState(false);
-  const intervalRef = useRef(null);
+  const [isRunning, setIsRunning] = useState(false);
 
-  useEffect(() => {
-    if (!running) return;
+  const handleStart = () => {
+    setIsRunning(true);
+  };
 
-    intervalRef.current = setInterval(() => {
-      setProgress((p) => {
-        const next = p + (TICK / DURATION) * 100;
-        if (next >= 100) {
-          clearInterval(intervalRef.current);
-          setRunning(false);
-          return 100;
-        }
-        return next;
-      });
-    }, TICK);
-
-    return () => clearInterval(intervalRef.current);
-  }, [running]);
-
-  const reset = () => {
-    setRunning(false);
+  const handleReset = () => {
+    setIsRunning(false);
     setProgress(0);
   };
 
-  const isComplete = progress >= 100;
+  const handlePause = () => {
+    setIsRunning(false);
+  };
+
+  useEffect(() => {
+    if (isRunning) return;
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        const next = Math.min(prev + 1, 100);
+        if (next >= 100) {
+          setIsRunning(false);
+        }
+        return next;
+      });
+    }, 100);
+    return () => clearInterval(interval);
+  }, [isRunning]);
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.track}>
-        <div className={styles.fill} style={{ width: `${progress}%` }} />
+    <div className={styles.ProgressBar}>
+      <p>Progress Bar</p>
+      <div className={styles.ProgressBarBar}>
+        <div
+          className={styles.ProgressBarFill}
+          style={{ width: `${progress}%` }}
+        />
+        <span className={styles.label}>{progress}%</span>
       </div>
-      <p className={styles.label}>
-        {Math.round(progress)}%
-        {isComplete && " — Complete!"}
-      </p>
-      <div className={styles.controls}>
-        <button
-          className={`${styles.btn} ${running ? styles.pause : styles.start}`}
-          onClick={() => setRunning((r) => !r)}
-          disabled={isComplete}
-        >
-          {running ? "Pause" : progress > 0 ? "Resume" : "Start"}
+      <div className={styles.buttons}>
+        <button className={styles.startButton} disabled={progress >= 100} onClick={isRunning ? handlePause : handleStart}>
+          {isRunning ? "Pause" : "Start"}
         </button>
-        <button className={`${styles.btn} ${styles.reset}`} onClick={reset}>
+        <button className={styles.resetButton} onClick={handleReset}>
           Reset
         </button>
       </div>
     </div>
   );
-}
+};
 
 export default ProgressBar;
