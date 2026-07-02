@@ -38,6 +38,16 @@ export const topics = [
       "Create a stop watch that starts when the user clicks a button and stops when the user clicks the same button again. Use useState to manage the state of the stop watch and use useEffect to start and stop the stop watch.",
     tag: "useState · useEffect",
   },
+  {
+    id: 5,
+    slug: "progress-bar",
+    badge: "UI Component",
+    heading: "Build a Progress Bar",
+    description:
+      "Create an animated progress bar that fills from 0% to 100%. Support start, pause/resume, and reset controls using useState, useEffect, and setInterval.",
+    tag: "useState · useEffect",
+    hasSolution: true,
+  },
   // {
   //   id: 5,
   //   badge: "Forms",
