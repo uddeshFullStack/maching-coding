@@ -4,6 +4,7 @@ import StarRating from "../../solutions/StarRating/StarRating";
 import StopWatch from "../../solutions/StopWatch/StopWatch";
 import LiveSearch from "../../solutions/LiveSearch/LiveSearch";
 import InfiniteScroll from "../../solutions/InfiniteScroll/InfiniteScroll";
+import ProgressBar from "../../solutions/ProgressBar/ProgressBar";
 import styles from "./TopicDetail.module.css";
 
 const solutionMap = {
@@ -11,6 +12,7 @@ const solutionMap = {
   "stop-watch": StopWatch,
   "live-search": LiveSearch,
   "infinite-scroll": InfiniteScroll,
+  "progress-bar": ProgressBar,
 };
 
 function TopicDetail() {
@@ -49,9 +51,7 @@ function TopicDetail() {
         )}
 
         {!Solution && (
-          <div className={styles.comingSoon}>
-            Solution coming soon
-          </div>
+          <div className={styles.comingSoon}>Solution coming soon</div>
         )}
       </div>
     </div>
